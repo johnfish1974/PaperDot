@@ -32,5 +32,10 @@ No real mail, notes or external accounts are required.
 ## Status
 Early prototype, Chinese UI, Android 8.0+ (target API 29); Android vendor speech recognition and email client availability vary. No ONYX SDK, external ASR/OCR or GPT integration is implemented. BOOX, Obsidian and Dot are independent third-party services/products; no affiliation or endorsement implied. See SECURITY.md for limitations and RELEASE_CHECKLIST.md before any public release.
 
+## Demo and development status
+- [Synthetic receiver demo](docs/DEMO.md) and [generated task](docs/synthetic-task.md)
+- [Local verification](docs/VERIFICATION.md) and [test transcript](docs/test-transcript.txt)
+- [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Issue backlog](ISSUES.md)
+
 ## 中文简介
 PaperDot 是面向墨水屏安卓设备的轻量记录中台：待办、办公收件、White Note、语音日记。文本可按类别选择同步到自己电脑的 Obsidian；音频仅本机。邮件模块只预填用户自己配置的接收地址，不代发邮件。请仅在可信私有网络测试。本仓库只提供源代码，不含签名 APK、个人路径或账号。

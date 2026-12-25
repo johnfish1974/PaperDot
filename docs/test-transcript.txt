@@ -1,0 +1,24 @@
+test_android_transport (test.Test.test_android_transport) ... 注: android\Wire.java使用或覆盖了已过时的 API。
+注: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+ok
+test_duplicate (test.Test.test_duplicate) ... ok
+test_edited (test.Test.test_edited) ... ok
+test_no_invalid (test.Test.test_no_invalid) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.270s
+
+OK
+01:10 配对成功
+01:10 已写入并核验
+01:10 已写入并核验
+01:10 已写入并核验
+01:10 已写入并核验
+01:10 已写入并核验
+01:10 已写入并核验
+01:10 已写入并核验
+01:10 已写入并核验
+01:10 已写入并核验
+01:10 已写入并核验
+DotMail synthetic tests passed (no network or send).
+HubStatus synthetic tests passed.

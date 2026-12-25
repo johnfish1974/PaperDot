@@ -1,0 +1,57 @@
+name: PaperDot MVP checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic-tests:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest -v test
+      - name: JVM tests
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory test-classes
+          javac -encoding UTF-8 -d test-classes android/DotMail.java android/HubStatus.java compile/DotMailTest.java compile/HubStatusTest.java
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          java -cp test-classes net.paperdot.DotMailTest
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          java -cp test-classes net.paperdot.HubStatusTest
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+  android-build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: SDK packages
+        shell: pwsh
+        run: |
+          if (!$env:ANDROID_HOME) { throw 'ANDROID_HOME missing on runner' }
+          $manager = Join-Path $env:ANDROID_HOME 'cmdline-tools/latest/bin/sdkmanager.bat'
+          if (!(Test-Path $manager)) { throw 'sdkmanager missing' }
+          & $manager 'platforms;android-36' 'build-tools;36.0.0'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build with disposable runner-local key
+        shell: pwsh
+        run: |
+          ./build.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python check_apk.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
